@@ -3,11 +3,15 @@ import { HydratedDocument } from 'mongoose';
 
 export type todoDocument = HydratedDocument<TodoMongooseSchema>;
 export type userDocument = HydratedDocument<UserMongooseSchema>;
-
+export type todoStatus = 'InProgress' | 'Completed' | 'Not-Started';
 @Schema()
 export class TodoMongooseSchema {
-  @Prop()
-  status: 'InProgress' | 'Completed' | 'Not-Started';
+  @Prop({
+    type: String,
+    enum: ['InProgress', 'Completed', 'Not-Started'],
+    default: 'Not-Started',
+  })
+  status: todoStatus;
   @Prop()
   title: string;
   @Prop()

@@ -12,9 +12,16 @@
   },
   "dependencies": {
     "@repo/ui": "workspace:*",
+    "@repo/trpc": "workspace:*",
+    "@tanstack/react-query": "^5.84.1",
+    "@trpc/client": "^11.4.3",
+    "@trpc/next": "^11.4.3",
+    "@trpc/react-query": "^11.4.3",
+    "@trpc/server": "^11.4.3",
     "next": "^15.4.2",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "zod": "^4.0.14"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

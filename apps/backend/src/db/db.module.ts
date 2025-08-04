@@ -1,7 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { TodoMongooseSchema, UserMongooseSchema } from './db.schema';
+import {
+  Todo,
+  TodoMongooseSchema,
+  User,
+  UserMongooseSchema,
+} from './db.schema';
 
 @Module({
   imports: [
@@ -13,8 +18,8 @@ import { TodoMongooseSchema, UserMongooseSchema } from './db.schema';
       inject: [ConfigService],
     }),
     MongooseModule.forFeature([
-      { name: TodoMongooseSchema.name, schema: TodoMongooseSchema },
-      { name: UserMongooseSchema.name, schema: UserMongooseSchema },
+      { name: TodoMongooseSchema.name, schema: Todo },
+      { name: UserMongooseSchema.name, schema: User },
     ]),
   ],
   providers: [],

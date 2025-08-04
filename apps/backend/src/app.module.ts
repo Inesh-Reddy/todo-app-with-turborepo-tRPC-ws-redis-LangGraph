@@ -8,7 +8,7 @@ import { DbModule } from './db/db.module';
   imports: [
     ConfigModule.forRoot(),
     TRPCModule.forRoot({
-      autoSchemaFile: '../../../packages/trpc/src/server',
+      autoSchemaFile: '../../packages/trpc/src/server',
     }),
     TodoModule,
     DbModule,

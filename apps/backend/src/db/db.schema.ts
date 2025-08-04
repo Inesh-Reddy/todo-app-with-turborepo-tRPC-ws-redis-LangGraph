@@ -1,9 +1,10 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-export type todoDocument = HydratedDocument<TodoMongooseSchema>;
-export type userDocument = HydratedDocument<UserMongooseSchema>;
-export type todoStatus = 'InProgress' | 'Completed' | 'Not-Started';
+export type TodoDocument = HydratedDocument<TodoMongooseSchema>;
+export type UserDocument = HydratedDocument<UserMongooseSchema>;
+export type TodoStatus = 'InProgress' | 'Completed' | 'Not-Started';
+
 @Schema()
 export class TodoMongooseSchema {
   @Prop({
@@ -11,11 +12,14 @@ export class TodoMongooseSchema {
     enum: ['InProgress', 'Completed', 'Not-Started'],
     default: 'Not-Started',
   })
-  status: todoStatus;
-  @Prop()
+  status: TodoStatus;
+
+  @Prop({ required: true })
   title: string;
+
   @Prop()
   description: string;
+
   @Prop()
   priority: string;
 }
@@ -24,11 +28,13 @@ export class TodoMongooseSchema {
 export class UserMongooseSchema {
   @Prop()
   id: string;
+
   @Prop()
   name: string;
+
   @Prop()
   email: string;
 }
 
-export const Todo = SchemaFactory.createForClass(TodoMongooseSchema);
-export const User = SchemaFactory.createForClass(UserMongooseSchema);
+export const TodoSchema = SchemaFactory.createForClass(TodoMongooseSchema);
+export const UserSchema = SchemaFactory.createForClass(UserMongooseSchema);

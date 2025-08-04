@@ -2,38 +2,57 @@ import { Injectable } from '@nestjs/common';
 import { ChatOpenAI } from '@langchain/openai';
 import { HumanMessage, SystemMessage } from '@langchain/core/messages';
 
-const model = new ChatOpenAI({ model: 'gpt-4' });
-
-export type llmResponse = {
+export type LlmResponse = {
   description: string;
   priority: string;
 };
 
 @Injectable()
 export class TodollmService {
-  async createDescription(title: string): Promise<llmResponse> {
-    const messages = [
-      new SystemMessage(
-        `Write a concise, user-friendly description for a TODO item titled: ${title}`,
-      ),
-      new HumanMessage(title),
-    ];
+  private model: ChatOpenAI;
 
-    const llmdescription = await model.invoke(messages);
+  constructor() {
+    this.model = new ChatOpenAI({
+      model: 'gpt-4',
+    });
+  }
 
-    const messages2 = [
-      new SystemMessage(
-        `Write a concise, priority in { "high", "medium", "low" } for a TODO item titled: ${title} and description: ${llmdescription.content as string}`,
-      ),
-      new HumanMessage(title),
-    ];
-    const llmpriority = await model.invoke(messages2);
+  async createDescription(title: string): Promise<LlmResponse> {
+    try {
+      console.log('Generating description for title:', title);
 
-    const result: llmResponse = {
-      description: llmdescription.content as string,
-      priority: llmpriority.content as string,
-    };
+      const messages = [
+        new SystemMessage(
+          `Write a concise, user-friendly description for a TODO item titled: "${title}". Keep it under 100 characters and make it actionable.`,
+        ),
+        new HumanMessage(title),
+      ];
 
-    return result;
+      const llmdescription = await this.model.invoke(messages);
+
+      const messages2 = [
+        new SystemMessage(
+          `Determine the priority level for a TODO item titled: "${title}" with description: "${llmdescription.content as string}". Return only one word: "high", "medium", or "low".`,
+        ),
+        new HumanMessage(title),
+      ];
+
+      const llmpriority = await this.model.invoke(messages2);
+
+      const result: LlmResponse = {
+        description: (llmdescription.content as string).trim(),
+        priority: (llmpriority.content as string).trim().toLowerCase(),
+      };
+
+      console.log('LLM generated result:', result);
+      return result;
+    } catch (error) {
+      console.error('Error generating LLM content:', error);
+      // Fallback in case LLM fails
+      return {
+        description: `Complete task: ${title}`,
+        priority: 'medium',
+      };
+    }
   }
 }

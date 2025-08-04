@@ -7,19 +7,19 @@ import { Todo, TodoZodSchema } from './todo.schema';
 @Router({ alias: 'todo' })
 export class TodoRouter {
   constructor(@Inject(TodoService) private todoService: TodoService) {}
-
   @Query({
     output: z.array(TodoZodSchema),
   })
-  getTodos(): Promise<Todo[]> {
+  async getTodos(): Promise<Todo[]> {
     console.log('Router hitting');
     try {
-      return this.todoService.getAllTodos();
+      const data = await this.todoService.getAllTodos();
+      const result = z.array(TodoZodSchema).parse(data);
+      return result;
     } catch (error) {
       throw new Error(`error: ${error}`);
     }
   }
-
   @Mutation({
     input: TodoZodSchema,
     output: TodoZodSchema,

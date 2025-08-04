@@ -1,11 +1,13 @@
 import { z } from 'zod';
 
 export const TodoZodSchema = z.object({
-  id: z.string().optional() || z.undefined().optional(),
-  title: z.string(),
+  id: z.string().optional(),
+  title: z.string().min(1, 'Title is required'),
   description: z.string().optional(),
-  status: z.enum(['InProgress', 'Completed', 'Not-Started']).optional(),
-  // status: z.string(),
+  status: z
+    .enum(['InProgress', 'Completed', 'Not-Started'])
+    .optional()
+    .default('Not-Started'),
   priority: z.string().optional(),
 });
 
